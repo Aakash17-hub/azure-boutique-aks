@@ -5,13 +5,10 @@ name: build-and-deploy
 # Azure login uses OIDC (federated credential on a user-assigned managed
 # identity), so no Azure password or secret key is stored in GitHub.
 
+# Manual runs only: the Azure environment is deleted between sessions, so a
+# run on every push would fail at login. After rebuilding the environment,
+# start it from the Actions tab (Run workflow).
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'frontend/**'
-      - 'cartservice/**'
-      - '.github/workflows/deploy.yml'
   workflow_dispatch:
     inputs:
       service:
