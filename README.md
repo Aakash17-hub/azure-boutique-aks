@@ -1,5 +1,7 @@
 # azure-boutique-aks
 
+[![validate](https://github.com/Aakash17-hub/azure-boutique-aks/actions/workflows/validate.yml/badge.svg)](https://github.com/Aakash17-hub/azure-boutique-aks/actions/workflows/validate.yml)
+
 Google's Online Boutique (11 microservices) running on **Azure Kubernetes Service**, built by hand in the Azure portal so every resource was configured and understood, then automated with a **GitHub Actions** pipeline.
 
 What it shows:
@@ -104,7 +106,7 @@ The alert watches the AKS platform metric `kube_pod_status_phase`, split by `pha
 - The cluster uses local accounts with Kubernetes RBAC, so the pipeline's kubeconfig has full cluster access. A next step is Microsoft Entra ID authentication with Azure RBAC, scoped to the `boutique` namespace.
 - `frontend` was exposed with a `kubectl patch` to a LoadBalancer limited to my IP; the manifest keeps it as ClusterIP.
 - The Key Vault part is a demo secret read by a test pod; the shop services themselves do not use it.
-- The GitHub secrets point to an identity that is deleted between sessions, so pipeline runs fail at login until the environment is rebuilt.
+- The GitHub secrets point to an identity that is deleted between sessions, so the deploy workflow runs only when started by hand (Actions → build-and-deploy → Run workflow) after the environment is rebuilt. The `validate` workflow checks the YAML and manifests on every push.
 
 ## Screenshots
 
@@ -141,6 +143,7 @@ The alert watches the AKS platform metric `kube_pod_status_phase`, split by `pha
 | `k8s/keyvault/kv-demo.yaml` | Workload Identity service account, SecretProviderClass and test pod |
 | `k8s/monitoring/pending-test-pod.yaml` | Unschedulable pod used to test the alert |
 | `.github/workflows/deploy.yml` | Build, push to ACR, deploy to AKS with rollback |
+| `.github/workflows/validate.yml` | yamllint and kubeconform on every push and pull request |
 | `docs/screenshots/` | Build-log screenshots |
 
 ## Cleanup
